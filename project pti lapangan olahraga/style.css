@@ -1,0 +1,127 @@
+/* ===== VARIABEL WARNA ===== */
+:root {
+  --court: #1b4f8a;  /* biru lapangan, warna utama (navbar, judul kartu) */
+  --ball: #d6e84a;   /* hijau-kuning bola padel, warna aksen/tombol */
+  --ink: #14233a;    /* biru gelap untuk teks */
+  --bg: #eef3f8;    /* biru sangat muda untuk latar halaman */
+}
+
+/* ===== RESET & DASAR ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;                                  
+  font-family: "Segoe UI", Arial, sans-serif; 
+  background: var(--bg);                      
+  color: var(--ink);                          
+  line-height: 1.5;                           
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  background: var(--court);
+  padding: 14px 24px;
+  display: flex;                    
+  justify-content: space-between;   
+  align-items: center;              
+}
+nav .logo { color: #fff; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+
+
+nav a.menu {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 18px;       
+  padding-bottom: 3px;     
+}
+nav a.menu:hover, nav a.aktif { border-bottom: 3px solid var(--ball); }
+
+
+/* ===== HERO (BANNER UTAMA) ===== */
+.hero {
+  background:
+    linear-gradient(rgba(20, 35, 58, 0.55), rgba(20, 35, 58, 0.55)), 
+    url("foto/Lapangan-Padel.png") center / cover no-repeat;          
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;                   
+  border-bottom: 6px solid var(--ball); 
+}
+.hero h1 { margin: 0 0 10px; font-size: 2.2rem; }          
+.hero p { margin: 0 auto 22px; max-width: 520px; opacity: .95; }
+.hero h1, .hero p { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+
+
+/* ===== TOMBOL ===== */
+.tombol {
+  display: inline-block;     
+  background: var(--ball);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 12px 26px;
+  border: 0;                  
+  border-radius: 6px;         
+  font-size: 1rem;
+  text-decoration: none;      
+  cursor: pointer;            
+}
+.tombol:hover { background: #c4d63a; }  
+
+/* ===== KONTEN UTAMA ===== */
+main { max-width: 900px; margin: 28px auto; padding: 0 16px; }
+/* Lebar maksimal 900px, di tengah halaman; padding agar tidak mepet di HP */
+h2 { margin: 0 0 14px; }
+
+/* ===== KARTU ===== */
+.kartu-wadah {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 kolom sama lebar */
+  gap: 16px;                              /* jarak antar kartu */
+}
+.kartu, .kotak {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(20,35,58,.12);  /* bayangan tipis agar tampak timbul */
+}
+.kartu h3 { margin: 0 0 6px; color: var(--court); }
+.harga { font-size: 1.2rem; font-weight: 700; }
+
+/* ===== LAYOUT DUA KOLOM (form + tabel) ===== */
+.dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;  /* kolom kanan 1,3x lebih lebar dari kiri */
+  gap: 20px;
+  align-items: start;                /* kedua kotak rata atas, tinggi tidak dipaksa sama */
+}
+
+/* ===== FORM ===== */
+label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: .9rem; }
+/* display:block: label di atas input, bukan di sampingnya */
+input, select {
+  width: 100%;                     /* memenuhi lebar kotak */
+  padding: 9px;
+  border: 1px solid #b9c6d6;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+form .tombol { width: 100%; margin-top: 18px; background: var(--court); color: #fff; }
+/* Tombol di dalam form: selebar form, biru (menimpa warna kuning .tombol) */
+form .tombol:hover { background: #163f70; }
+.catatan { font-size: .85rem; color: #5a6b80; margin-top: 10px; }  /* teks keterangan kecil abu-abu */
+
+/* ===== TABEL JADWAL ===== */
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+/* collapse: garis antar sel menyatu, tidak ada celah ganda */
+th, td { padding: 8px; border-bottom: 1px solid #dde4ec; text-align: left; }
+/* Hanya garis bawah per baris, rata kiri */
+th { background: var(--bg); }          /* header tabel berlatar muda */
+.penuh { color: #c0392b; font-weight: 600; }   /* merah: slot sudah penuh */
+.kosong { color: #1e8449; font-weight: 600; }  /* hijau: slot masih kosong */
+
+/* ===== FOOTER ===== */
+footer { text-align: center; padding: 22px; color: #5a6b80; font-size: .85rem; }
+
+/* ===== RESPONSIVE (HP) ===== */
+@media (max-width: 700px) {
+  .kartu-wadah, .dua-kolom { grid-template-columns: 1fr; }
+}

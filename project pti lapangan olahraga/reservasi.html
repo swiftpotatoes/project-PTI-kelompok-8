@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PadelKu - Reservasi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="index.html">PadelKu</a>
+    <div>
+      <a class="menu" href="index.html">Beranda</a>
+      <a class="menu aktif" href="reservasi.html">Reservasi</a>
+    </div>
+  </nav>
+
+  <main>
+    <h2>Reservasi lapangan</h2>
+    <div class="dua-kolom">
+
+      <form class="kotak" action="#" method="post">
+        <label for="lapangan">Lapangan</label>
+        <select id="lapangan" name="lapangan">
+          <option>Lapangan 1 (Indoor) - Rp150.000</option>
+          <option>Lapangan 2 (Indoor) - Rp150.000</option>
+          <option>Lapangan 3 (Outdoor) - Rp100.000</option>
+        </select>
+
+        <label for="tanggal">Tanggal</label>
+        <input type="date" id="tanggal" name="tanggal" required>
+
+        <label for="jam">Jam main</label>
+        <select id="jam" name="jam">
+          <option>08.00 - 09.00</option>
+          <option>09.00 - 10.00</option>
+          <option>16.00 - 17.00</option>
+          <option>19.00 - 20.00</option>
+          <option>20.00 - 21.00</option>
+        </select>
+
+        <label for="nama">Nama pemesan</label>
+        <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
+
+        <label for="hp">Nomor HP</label>
+        <input type="tel" id="hp" name="hp" placeholder="Nomor Telepon" required>
+
+        <button class="tombol" type="submit">Kirim Reservasi</button> 
+      </form>
+
+      <div class="kotak">
+        <h3 style="margin-top: 0;">Jadwal hari ini</h3>
+        <table>
+          <thead>
+            <tr><th>Jam</th><th>Lap. 1</th><th>Lap. 2</th><th>Lap. 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>08.00</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td></tr>
+            <tr><td>09.00</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
+            <tr><td>16.00</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td></tr>
+            <tr><td>19.00</td><td class="penuh">Terisi</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td></tr>
+            <tr><td>20.00</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td><td class="penuh">Terisi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>Project PTI</footer>
+</body>
+</html>
