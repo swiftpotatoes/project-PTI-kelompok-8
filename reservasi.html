@@ -1,72 +1,107 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PadelKu - Reservasi</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservasi - Calma Padel</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html">Calma<span>Padel</span></a>
   <nav>
-    <a class="logo" href="index.html">PadelKu</a>
-    <div>
-      <a class="menu" href="index.html">Beranda</a>
-      <a class="menu aktif" href="reservasi.html">Reservasi</a>
-    </div>
+    <a href="index.html">Beranda</a>
+    <a href="index.html#lapangan">Lapangan</a>
+    <a href="index.html#jam">Jam buka</a>
+    <a class="active" href="reservasi.html">Reservasi</a>
+    <a href="membership.html">Membership</a>
+    <a href="admin.html">Admin</a>
   </nav>
+</div></header>
 
-  <main>
-    <h2>Reservasi lapangan</h2>
-    <div class="dua-kolom">
+<div class="page-title"><div class="wrap">
+  <h1>Reservasi lapangan</h1>
+  <p>Pilih lapangan, tanggal, dan jam. Abu-abu = terisi, oranye = proses bayar.</p>
+</div></div>
 
-      <form class="kotak" action="#" method="post">
-        <label for="lapangan">Lapangan</label>
-        <select id="lapangan" name="lapangan">
-          <option>Lapangan 1 (Indoor) - Rp150.000</option>
-          <option>Lapangan 2 (Indoor) - Rp150.000</option>
-          <option>Lapangan 3 (Outdoor) - Rp100.000</option>
-        </select>
+<section><div class="wrap layout">
 
-        <label for="tanggal">Tanggal</label>
-        <input type="date" id="tanggal" name="tanggal" required>
+<!-- FORM (kiri). Tampilan saja: onsubmit mencegah halaman dikirim -->
+<form onsubmit="return false">
 
-        <label for="jam">Jam main</label>
-        <select id="jam" name="jam">
-          <option>08.00 - 09.00</option>
-          <option>09.00 - 10.00</option>
-          <option>16.00 - 17.00</option>
-          <option>19.00 - 20.00</option>
-          <option>20.00 - 21.00</option>
-        </select>
+  <fieldset class="chips"><legend>1. Pilih lapangan</legend>
+    <input type="radio" name="lap" id="la" checked><label for="la">Lapangan 1 - Indoor</label>
+    <input type="radio" name="lap" id="lb"><label for="lb">Lapangan 2 - Indoor</label>
+    <input type="radio" name="lap" id="lc"><label for="lc">Lapangan 3 - Outdoor</label>
+  </fieldset>
 
-        <label for="nama">Nama pemesan</label>
-        <input type="text" id="nama" name="nama" placeholder="Nama Anda" required>
-
-        <label for="hp">Nomor HP</label>
-        <input type="tel" id="hp" name="hp" placeholder="Nomor Telepon" required>
-
-        <button class="tombol" type="submit">Kirim Reservasi</button> 
-      </form>
-
-      <div class="kotak">
-        <h3 style="margin-top: 0;">Jadwal hari ini</h3>
-        <table>
-          <thead>
-            <tr><th>Jam</th><th>Lap. 1</th><th>Lap. 2</th><th>Lap. 3</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>08.00</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td></tr>
-            <tr><td>09.00</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
-            <tr><td>16.00</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td></tr>
-            <tr><td>19.00</td><td class="penuh">Terisi</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td></tr>
-            <tr><td>20.00</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td><td class="penuh">Terisi</td></tr>
-          </tbody>
-        </table>
-      </div>
-
+  <fieldset><legend>2. Tanggal &amp; jam (Sabtu, 12 Des 2026)</legend>
+    <div class="slots">
+      <div><input type="radio" name="slot" id="s1" disabled><label for="s1">08.00<small>Terisi</small></label></div>
+      <div><input type="radio" name="slot" id="s2"><label for="s2">09.00<small>Kosong</small></label></div>
+      <div><input type="radio" name="slot" id="s3"><label for="s3">16.00<small>Kosong</small></label></div>
+      <div><input type="radio" name="slot" id="s4" disabled><label for="s4">17.00<small>Terisi</small></label></div>
+      <div><input type="radio" name="slot" id="s5" class="wait" disabled><label for="s5">18.00<small>Proses bayar</small></label></div>
+      <div><input type="radio" name="slot" id="s6"><label for="s6">19.00<small>Kosong</small></label></div>
+      <div><input type="radio" name="slot" id="s7" checked><label for="s7">20.00<small>Kosong</small></label></div>
+      <div><input type="radio" name="slot" id="s8"><label for="s8">21.00<small>Kosong</small></label></div>
     </div>
-  </main>
+    <div class="legend">
+      <span><i style="background:var(--ok)"></i>Kosong</span>
+      <span><i style="background:var(--oren)"></i>Proses bayar</span>
+      <span><i style="background:var(--busy)"></i>Terisi</span>
+    </div>
+  </fieldset>
 
-  <footer>Project PTI</footer>
+  <fieldset><legend>3. Durasi &amp; data pemesan</legend>
+    <div class="field"><label for="dur">Durasi</label>
+      <select id="dur"><option>1 jam</option><option>1,5 jam</option><option selected>2 jam</option></select></div>
+    <div class="field"><label for="nama">Nama pemesan</label>
+      <input id="nama" type="text" value="Budi Fiktif"></div>
+    <div class="field"><label for="hp">Nomor HP</label>
+      <input id="hp" type="tel" placeholder="08xxxxxxxxxx"></div>
+  </fieldset>
+
+  <fieldset class="chips"><legend>4. Metode bayar</legend>
+    <input type="radio" name="bayar" id="b1" checked><label for="b1">QRIS</label>
+    <input type="radio" name="bayar" id="b2"><label for="b2">GoPay</label>
+    <input type="radio" name="bayar" id="b3"><label for="b3">OVO</label>
+    <input type="radio" name="bayar" id="b4"><label for="b4">DANA</label>
+  </fieldset>
+
+  <fieldset><legend>5. Tambahan (opsional)</legend>
+    <label class="row"><span><input type="checkbox" checked> Sewa raket padel</span><b>Rp 25.000</b></label>
+    <label class="row"><span><input type="checkbox"> Beli bola padel</span><b>Rp 30.000</b></label>
+    <label class="row"><span><input type="checkbox"> Handuk</span><b>Rp 5.000</b></label>
+    <label class="row"><span><input type="checkbox"> Air mineral</span><b>Rp 5.000</b></label>
+    <label class="row" id="split"><span><input type="checkbox" checked> Split bill: bagi tagihan ke 4 pemain</span><b>Gratis</b></label>
+    <label class="row" id="wa"><span><input type="checkbox" checked> Pengingat &amp; invoice via WhatsApp</span><b>Gratis</b></label>
+  </fieldset>
+</form>
+
+<!-- RINGKASAN (kanan) -->
+<aside class="card sum">
+  <h3>Ringkasan pesanan</h3>
+  <dl>
+    <dt>Lapangan</dt><dd>Lapangan 1</dd>
+    <dt>Tanggal</dt><dd>12 Des 2026</dd>
+    <dt>Jam</dt><dd>20.00 - 22.00</dd>
+    <dt>Sewa (2 jam)</dt><dd>Rp 300.000</dd>
+    <dt>Sewa raket</dt><dd>Rp 25.000</dd>
+  </dl>
+  <div class="total"><span>Total</span><span>Rp 325.000</span></div>
+  <div class="split"><b>Split bill (4 pemain)</b>
+    <ul><li><span>Budi (pemesan)</span><span>Rp 81.250</span></li><li><span>Pemain 2</span><span>Rp 81.250</span></li><li><span>Pemain 3</span><span>Rp 81.250</span></li><li><span>Pemain 4</span><span>Rp 81.250</span></li></ul></div>
+  <p class="poin">+32 poin untuk booking ini</p>
+  <a class="btn" href="#tiket">Bayar (QRIS)</a>
+  <p class="note">Slot ditahan 15 menit sampai pembayaran selesai. Reschedule gratis maksimal H-24 jam sebelum main.</p>
+  <div class="ticket" id="tiket">E-tiket (contoh)<b>CP-20261212-2012</b></div>
+  <a class="btn ghost-dark" href="#tiket">Jadwal ulang (maks. H-24 jam)</a>
+</aside>
+
+</div></section>
+
+<footer>&copy; 2026 <b>Calma Padel</b> - Prototipe statis dengan data fiktif; belum terhubung ke server atau pembayaran asli.</footer>
 </body>
 </html>

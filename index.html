@@ -1,50 +1,104 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PadelKu - Beranda</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calma Padel - Reservasi Lapangan Padel</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- NAVBAR -->
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html">Calma<span>Padel</span></a>
   <nav>
-    <a class="logo" href="index.html">Calma Padel</a>
-    <div>
-      <a class="menu aktif" href="index.html">Beranda</a>
-      <a class="menu" href="reservasi.html">Reservasi</a>
-    </div>
+    <a class="active" href="index.html">Beranda</a>
+    <a href="#lapangan">Lapangan</a>
+    <a href="#jam">Jam buka</a>
+    <a href="reservasi.html">Reservasi</a>
+    <a href="membership.html">Membership</a>
+    <a href="admin.html">Admin</a>
   </nav>
+</div></header>
 
-  <header class="hero">
-    <h1>Calma Padel</h1>
-    <p>Lapangan Pade Terbesar di Surabaya</p>
-    <a class="tombol" href="reservasi.html">Book Your Court</a>
-  </header>
+<!-- HERO: foto dipasang dengan tag img -->
+<div class="hero">
+  <img class="hero-foto" src="Image/foto utama.jpeg" alt="Lapangan Calma Padel">
+  <div class="wrap">
+    <small>Sewa lapangan padel</small>
+    <h1>Main padel tanpa bentrok jadwal.</h1>
+    <p>Lihat jam kosong, pilih lapangan, dan pesan dalam satu halaman. Tidak perlu lagi tanya lewat chat atau telepon.</p>
+    <a class="btn" href="reservasi.html">Pesan lapangan sekarang</a>
+    <a class="btn ghost" href="#lapangan">Lihat lapangan</a>
+  </div>
+</div>
 
-  <main>
-    <h2>Pilihan lapangan</h2>
-    <div class="kartu-wadah">
-      <div class="kartu">
-        <h3>Lapangan 1</h3>
-        <p>Indoor, lantai rumput sintetis, pencahayaan malam.</p>
-        <p class="harga">Rp150.000 / jam</p>
-      </div>
-      <div class="kartu">
-        <h3>Lapangan 2</h3>
-        <p>Indoor, lantai rumput sintetis, pencahayaan malam.</p>
-        <p class="harga">Rp150.000 / jam</p>
-      </div>
-      <div class="kartu">
-        <h3>Lapangan 3</h3>
-        <p>Outdoor, cocok untuk sesi pagi dan sore.</p>
-        <p class="harga">Rp100.000 / jam</p>
-      </div>
+<!-- PILIHAN LAPANGAN -->
+<section id="lapangan"><div class="wrap">
+  <h2>Pilih lapangan</h2>
+  <p class="sub">Tiga lapangan untuk latihan, sparring, atau main santai bersama teman.</p>
+  <div class="grid g3">
+    <div class="card">
+      <img class="thumb" src="Image/foto3.jpeg" alt="Lapangan 1">
+      <h3>Lapangan 1 - Indoor</h3>
+      <p>Lantai rumput sintetis, pencahayaan malam.</p>
+      <span class="tag">4 pemain</span><span class="tag">Ber-AC</span><span class="tag">Lampu LED</span>
+      <div class="price">Rp 150.000 <small>/ jam</small></div>
     </div>
+    <div class="card">
+      <img class="thumb" src="Image/foto2.jpeg" alt="Lapangan 2">
+      <h3>Lapangan 2 - Indoor</h3>
+      <p>Lantai rumput sintetis, pencahayaan malam.</p>
+      <span class="tag">4 pemain</span><span class="tag">Ber-AC</span><span class="tag">Lampu LED</span>
+      <div class="price">Rp 150.000 <small>/ jam</small></div>
+    </div>
+    <div class="card">
+      <img class="thumb" src="Image/foto1.jpeg" alt="Lapangan 3">
+      <h3>Lapangan 3 - Outdoor</h3>
+      <p>Cocok untuk sesi pagi dan sore.</p>
+      <span class="tag">4 pemain</span><span class="tag">Outdoor</span><span class="tag">Kafe</span>
+      <div class="price">Rp 100.000 <small>/ jam</small></div>
+    </div>
+  </div>
+</div></section>
 
-    <h2 style="margin-top: 32px;">Jam operasional</h2>
-    <div class="kotak">Setiap hari, pukul 08.00 - 22.00. Satu sesi bermain berdurasi 1 jam.</div>
-  </main>
+<!-- FITUR NILAI TAMBAH (sesuai slide 5) -->
+<section><div class="wrap">
+  <h2>Lebih dari sekadar sewa lapangan</h2>
+  <p class="sub">Bayar patungan, kumpulkan poin, dan dapat pengingat otomatis.</p>
+  <div class="grid g3">
+    <a class="card fitur" href="reservasi.html#split"><div class="ico">1</div><h3>Split bill</h3><p>Tagihan dibagi otomatis ke 4 pemain, tanpa ada yang menalangi.</p></a>
+    <a class="card fitur" href="membership.html"><div class="ico">2</div><h3>Membership &amp; poin</h3><p>Langganan bulanan atau poin tiap booking, ditukar sewa raket gratis atau diskon.</p></a>
+    <a class="card fitur" href="reservasi.html#wa"><div class="ico">3</div><h3>Notifikasi WhatsApp</h3><p>Pengingat 2 jam sebelum main dan invoice langsung ke WhatsApp.</p></a>
+  </div>
+</div></section>
 
-  <footer>Project PTI</footer>
+<!-- CARA MEMESAN (panduan) -->
+<section class="band"><div class="wrap">
+  <h2>Cara memesan</h2>
+  <p class="sub">Empat langkah, kurang dari dua menit.</p>
+  <div class="grid g4">
+    <div class="step"><div class="n">1</div><b>Pilih lapangan</b><p>Indoor atau outdoor.</p></div>
+    <div class="step"><div class="n">2</div><b>Cek jadwal</b><p>Hijau berarti kosong.</p></div>
+    <div class="step"><div class="n">3</div><b>Isi data</b><p>Nama pemesan dan durasi.</p></div>
+    <div class="step"><div class="n">4</div><b>Bayar &amp; e-tiket</b><p>QRIS atau e-wallet. Tunjukkan kode saat datang.</p></div>
+  </div>
+</div></section>
+
+<!-- JAM OPERASIONAL & HARGA -->
+<section id="jam"><div class="wrap">
+  <h2>Jam operasional &amp; harga</h2>
+  <p class="sub">Harga lebih murah di jam sepi.</p>
+  <table class="jam">
+    <tr><th>Hari</th><th>Jam buka</th><th>Tarif</th></tr>
+    <tr><td>Senin - Jumat</td><td>08.00 - 16.00</td><td>Off-peak (diskon 20%)</td></tr>
+    <tr><td>Senin - Jumat</td><td>16.00 - 22.00</td><td>Prime time (tarif normal)</td></tr>
+    <tr><td>Sabtu - Minggu</td><td>08.00 - 22.00</td><td>Prime time (tarif normal)</td></tr>
+  </table>
+  <p class="sub" style="margin-top:14px">Harga dinamis: tarif off-peak otomatis lebih murah 20%. Reschedule gratis maksimal H-24 jam sebelum main.</p>
+  <p class="note">Prototipe untuk tugas kuliah: semua nama, harga, dan jadwal adalah data fiktif.</p>
+</div></section>
+
+<footer>&copy; 2026 <b>Calma Padel</b> - Proyek PTI, prototipe halaman statis.</footer>
 </body>
 </html>

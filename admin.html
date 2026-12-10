@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Calma Padel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html">Calma<span>Padel</span></a>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="index.html#lapangan">Lapangan</a>
+    <a href="index.html#jam">Jam buka</a>
+    <a href="reservasi.html">Reservasi</a>
+    <a href="membership.html">Membership</a>
+    <a class="active" href="admin.html">Admin</a>
+  </nav>
+</div></header>
+
+<div class="page-title"><div class="wrap">
+  <h1>Dashboard admin</h1>
+  <p>Ringkasan harian untuk pengelola lapangan. Sabtu, 12 Des 2026.</p>
+</div></div>
+
+<!-- RINGKASAN: pendapatan, okupansi -->
+<section><div class="wrap">
+  <div class="grid g4">
+    <div class="card stat"><b>Rp 550.000</b><span>Pendapatan hari ini</span></div>
+    <div class="card stat"><b>5</b><span>Total booking</span></div>
+    <div class="card stat"><b>12%</b><span>Okupansi lapangan<div class="bar"><i style="width:12%"></i></div></span></div>
+    <div class="card stat"><b>1</b><span>Menunggu pembayaran</span></div>
+  </div>
+</div></section>
+
+<!-- JADWAL 3 LAPANGAN -->
+<section class="band"><div class="wrap">
+  <h2>Jadwal lapangan</h2>
+  <p class="sub">Status yang sama dengan yang dilihat penyewa, ditambah slot diblokir admin.</p>
+  <div class="scroll"><table class="data jadwal">
+    <tr><th>Jam</th><th>Lap. 1</th><th>Lap. 2</th><th>Lap. 3</th></tr>
+      <tr><td>08.00</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
+      <tr><td>09.00</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td></tr>
+      <tr><td>16.00</td><td class="kosong">Kosong</td><td class="blok">Diblokir</td><td class="kosong">Kosong</td></tr>
+      <tr><td>17.00</td><td class="penuh">Terisi</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
+      <tr><td>18.00</td><td class="wait">Proses bayar</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
+      <tr><td>19.00</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td><td class="penuh">Terisi</td></tr>
+      <tr><td>20.00</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
+      <tr><td>21.00</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td><td class="kosong">Kosong</td></tr>
+      </table></div>
+  <div class="legend">
+    <span><i style="background:var(--ok)"></i>Kosong</span>
+    <span><i style="background:var(--busy)"></i>Terisi</span>
+    <span><i style="background:var(--oren)"></i>Proses bayar</span>
+    <span><i style="background:var(--ink)"></i>Diblokir</span>
+  </div>
+</div></section>
+
+<!-- DAFTAR BOOKING + REKAP PENDAPATAN -->
+<section><div class="wrap">
+  <h2>Booking &amp; pendapatan hari ini</h2>
+  <p class="sub">Rekap harian otomatis, tanpa catatan buku.</p>
+  <div class="layout">
+    <div class="scroll"><table class="data">
+      <tr><th>Jam</th><th>Lapangan</th><th>Pemesan</th><th>Tagihan</th><th>Status</th><th>Check-in</th></tr>
+      <tr><td>08.00</td><td>Lap. 1</td><td>Rina Fiktif</td><td>Rp 150.000</td><td><span class="badge busy">Terisi</span></td><td>Sudah check-in</td></tr>
+      <tr><td>09.00</td><td>Lap. 2</td><td>Doni Fiktif</td><td>Rp 150.000</td><td><span class="badge busy">Terisi</span></td><td>Sudah check-in</td></tr>
+      <tr><td>17.00</td><td>Lap. 1</td><td>Admin (manual)</td><td>Rp 150.000</td><td><span class="badge busy">Terisi</span></td><td>Booking manual</td></tr>
+      <tr><td>18.00</td><td>Lap. 1</td><td>Sari Fiktif</td><td>Rp 150.000</td><td><span class="badge wait">Proses bayar</span></td><td>-</td></tr>
+      <tr><td>19.00</td><td>Lap. 3</td><td>Tono Fiktif</td><td>Rp 100.000</td><td><span class="badge busy">Terisi</span></td><td>Menunggu check-in</td></tr>
+      </table></div>
+    <div class="card">
+      <h3>Pendapatan per lapangan</h3>
+      <dl class="rekap">
+        <dt>Lapangan 1</dt><dd>Rp 300.000</dd>
+        <dt>Lapangan 2</dt><dd>Rp 150.000</dd>
+        <dt>Lapangan 3</dt><dd>Rp 100.000</dd>
+      </dl>
+      <div class="total"><span>Total</span><span>Rp 550.000</span></div>
+      <p class="note">Booking yang masih proses bayar belum dihitung.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- BOOKING MANUAL, BLOKIR, CHECK-IN, HARGA DINAMIS -->
+<section class="band"><div class="wrap">
+  <div class="grid g2">
+    <div class="card">
+      <h3>Booking manual &amp; blokir jadwal</h3>
+      <p class="sub">Untuk pesanan lewat telepon, turnamen, atau perawatan lapangan.</p>
+      <form class="admin-form" onsubmit="return false">
+        <div class="field"><label for="al">Lapangan</label><select id="al"><option>Lapangan 1</option><option>Lapangan 2</option><option>Lapangan 3</option></select></div>
+        <div class="field"><label for="aj">Jam</label><select id="aj"><option>09.00 - 10.00</option><option>20.00 - 21.00</option></select></div>
+        <div class="field"><label for="at">Tindakan</label><select id="at"><option>Booking manual</option><option>Blokir jadwal (perawatan)</option></select></div>
+        <div class="field"><label for="an">Nama / keterangan</label><input id="an" type="text" placeholder="Nama pemesan atau alasan"></div>
+        <button class="btn" type="button">Simpan</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Validasi check-in e-tiket</h3>
+      <p class="sub">Masukkan kode e-tiket yang ditunjukkan pemain.</p>
+      <div class="field"><label for="kode">Kode e-tiket</label><input id="kode" type="text" value="CP-20261212-2012"></div>
+      <p><span class="badge ok">Valid</span> Budi Fiktif &middot; Lapangan 1 &middot; 20.00 - 22.00</p>
+      <a class="btn" href="#kode" style="margin-top:14px">Check-in</a>
+    </div>
+  </div>
+  <h2 style="margin-top:36px">Harga dinamis</h2>
+  <p class="sub">Tarif off-peak otomatis diskon 20% di jam sepi.</p>
+  <div class="scroll"><table class="data">
+    <tr><th>Waktu</th><th>Jenis tarif</th><th>Lap. 1 &amp; 2 (indoor)</th><th>Lap. 3 (outdoor)</th></tr>
+    <tr><td>Senin - Jumat, 08.00 - 16.00</td><td>Off-peak (diskon 20%)</td><td>Rp 120.000 / jam</td><td>Rp 80.000 / jam</td></tr>
+    <tr><td>Senin - Jumat, 16.00 - 22.00</td><td>Prime time</td><td>Rp 150.000 / jam</td><td>Rp 100.000 / jam</td></tr>
+    <tr><td>Sabtu - Minggu, 08.00 - 22.00</td><td>Prime time</td><td>Rp 150.000 / jam</td><td>Rp 100.000 / jam</td></tr>
+  </table></div>
+</div></section>
+
+<footer>&copy; 2026 <b>Calma Padel</b> - Prototipe statis dengan data fiktif; belum terhubung ke server atau pembayaran asli.</footer>
+</body>
+</html>

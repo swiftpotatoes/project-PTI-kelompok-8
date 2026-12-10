@@ -1,127 +1,187 @@
-/* ===== VARIABEL WARNA ===== */
+/* =====================================================
+   CALMA PADEL - style.css
+   Urutan: variabel -> dasar -> navbar -> tombol -> hero
+   -> kartu -> cara memesan -> tabel -> reservasi -> responsive
+   ===================================================== */
+
+/* ===== 1. VARIABEL (ubah warna di sini) ===== */
 :root {
-  --court: #1b4f8a;  /* biru lapangan, warna utama (navbar, judul kartu) */
-  --ball: #d6e84a;   /* hijau-kuning bola padel, warna aksen/tombol */
-  --ink: #14233a;    /* biru gelap untuk teks */
-  --bg: #eef3f8;    /* biru sangat muda untuk latar halaman */
+  --ink: #0b2545;        /* biru tua: navbar, footer, teks */
+  --biru: #1478c8;       /* biru utama */
+  --biru-tua: #0d5a9c;   /* biru untuk judul/harga */
+  --oren: #ff7a1a;       /* aksen: tombol */
+  --oren-tua: #e4640a;
+  --paper: #f1f7fc;      /* latar halaman */
+  --line: #d6e4f0;       /* garis tipis */
+  --muted: #5a6f85;      /* teks abu-abu */
+  --ok: #1f9d6b;         /* hijau: kosong */
+  --busy: #c5d3e0;       /* abu: terisi */
+  --r: 16px;             /* sudut membulat */
 }
 
-/* ===== RESET & DASAR ===== */
-* { box-sizing: border-box; }
-body {
-  margin: 0;                                  
-  font-family: "Segoe UI", Arial, sans-serif; 
-  background: var(--bg);                      
-  color: var(--ink);                          
-  line-height: 1.5;                           
+/* ===== 2. DASAR ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }   /* pembungkus isi, di tengah */
+section { padding: 56px 0; }
+h2 { font-size: 30px; margin-bottom: 6px; }
+.sub { color: var(--muted); margin-bottom: 28px; }
+
+/* ===== 3. NAVBAR ===== */
+header.nav { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 10; }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-weight: 800; font-size: 22px; }
+.logo span { color: var(--oren); }
+nav a { margin-left: 22px; opacity: .85; }
+nav a:hover, nav a.active { opacity: 1; color: var(--oren); }
+
+/* ===== 4. TOMBOL ===== */
+.btn { display: inline-block; background: var(--oren); color: var(--ink); font-weight: 700; padding: 12px 24px;
+       border-radius: 999px; border: 0; font-size: 16px; cursor: pointer; }
+.btn:hover { background: var(--oren-tua); }
+.btn.ghost { background: transparent; color: #fff; border: 2px solid #fff; margin-left: 10px; }
+
+/* ===== 5. HERO (foto dipasang di HTML dengan tag img) ===== */
+.hero { position: relative; color: #fff; padding: 90px 0 100px; overflow: hidden; background: var(--ink); }
+.hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5); }
+.hero .wrap { position: relative; }          /* teks di atas foto */
+.hero small { color: var(--oren); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.hero h1 { font-size: 52px; line-height: 1.1; margin: 12px 0 16px; max-width: 640px; }
+.hero p { max-width: 520px; font-size: 18px; margin-bottom: 28px; }
+
+/* ===== 6. KARTU LAPANGAN ===== */
+.grid { display: grid; gap: 20px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 22px; box-shadow: 0 6px 18px rgba(11, 37, 69, .08); }
+.card h3 { font-size: 20px; margin-bottom: 4px; }
+.thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+.tag { display: inline-block; background: var(--paper); color: var(--biru-tua); font-size: 13px; font-weight: 600;
+       padding: 3px 10px; border-radius: 999px; margin: 6px 6px 0 0; }
+.price { font-size: 28px; font-weight: 800; color: var(--biru-tua); margin-top: 14px; }
+.price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+
+/* ===== 7. CARA MEMESAN ===== */
+.band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.step { text-align: center; }
+.step .n { width: 46px; height: 46px; border-radius: 50%; background: var(--biru); color: #fff; font-weight: 800;
+           font-size: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+
+/* ===== 8. TABEL JAM & HARGA ===== */
+table.jam { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--r); overflow: hidden; }
+table.jam td, table.jam th { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+table.jam th { background: var(--biru); color: #fff; }
+.note { background: #fff3e6; border: 1px dashed var(--oren-tua); padding: 10px 14px; border-radius: 10px; font-size: 14px; margin-top: 16px; }
+
+/* ===== 9. FOOTER ===== */
+footer { background: var(--ink); color: #c3d3e6; padding: 28px 0; font-size: 14px; text-align: center; }
+footer b { color: var(--oren); }
+
+/* ===== 10. HALAMAN RESERVASI ===== */
+.page-title { background: var(--ink); color: #fff; padding: 36px 0; }
+.layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }   /* form kiri, ringkasan kanan */
+fieldset { border: 0; margin-bottom: 26px; }
+legend { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
+
+/* pilihan lapangan: tombol bulat (radio disembunyikan, label yang tampil) */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips input, .slots input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { padding: 10px 18px; border: 2px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-weight: 600; }
+.chips input:checked + label { border-color: var(--biru); background: var(--biru); color: #fff; }
+
+/* kotak jam: hijau = kosong, abu = terisi, oranye = proses bayar */
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.slots label { display: block; text-align: center; padding: 12px 6px; border-radius: 12px; border: 2px solid var(--ok);
+               color: var(--ok); font-weight: 700; background: #fff; cursor: pointer; }
+.slots label small { display: block; font-weight: 500; font-size: 12px; }
+.slots input:checked + label { background: var(--ok); color: #fff; }
+.slots input:disabled + label { border-color: var(--busy); background: var(--busy); color: #6b7f94; cursor: not-allowed; }
+.slots input.wait:disabled + label { border-color: var(--oren); background: #ffe9d1; color: #a24800; }
+.legend { display: flex; gap: 18px; font-size: 14px; margin-top: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; }
+
+/* isian form */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input, .field select { width: 100%; padding: 11px 14px; border: 2px solid var(--line); border-radius: 10px; font-size: 16px; background: #fff; }
+label.row { display: flex; justify-content: space-between; padding: 10px 14px; background: #fff; border: 1px solid var(--line);
+            border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+
+/* ringkasan pesanan + e-tiket */
+.sum { position: sticky; top: 84px; }
+.sum dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; margin: 12px 0; }
+.sum dt { color: var(--muted); }
+.sum dd { font-weight: 700; text-align: right; }
+.total { border-top: 2px dashed var(--line); padding-top: 12px; font-size: 22px; font-weight: 800; color: var(--biru-tua); display: flex; justify-content: space-between; }
+.sum .btn { width: 100%; margin-top: 14px; text-align: center; }
+.ticket { margin-top: 18px; background: var(--ink); color: #fff; border-radius: 14px; padding: 16px; text-align: center; }
+.ticket b { display: block; font-size: 22px; letter-spacing: 3px; color: var(--oren); margin-top: 4px; }
+
+/* ===== 11. RESPONSIVE (layar HP) ===== */
+@media (max-width: 820px) {
+  .g3, .g4, .layout { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 36px; }
+  .slots { grid-template-columns: repeat(2, 1fr); }
+  nav a { margin-left: 12px; font-size: 14px; }
+  .sum { position: static; }
+}
+/* ===== 12. FITUR TAMBAHAN (sesuai slide PPT) ===== */
+.fitur { display: block; transition: transform .15s; }
+.fitur:hover { transform: translateY(-3px); }
+.fitur .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--oren); color: var(--ink); font-weight: 800;
+              display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.fitur p { color: var(--muted); font-size: 15px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+nav a { white-space: nowrap; }
+
+/* split bill + poin di ringkasan */
+.split { margin-top: 14px; background: var(--paper); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.split ul { list-style: none; margin-top: 6px; }
+.split li { display: flex; justify-content: space-between; padding: 2px 0; }
+.poin { margin-top: 10px; font-weight: 700; color: var(--ok); font-size: 14px; }
+
+/* ===== 13. MEMBERSHIP ===== */
+.plan .price { margin-top: 8px; }
+.plan.pop { border: 2px solid var(--oren); }
+.plan ul { list-style: none; margin-top: 10px; }
+.plan li { padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.wa { background: #e9f9ef; border-color: #b8e6c9; }
+.wa p { margin-top: 6px; }
+
+/* ===== 14. ADMIN ===== */
+.stat b { display: block; font-size: 30px; color: var(--biru-tua); }
+.stat span { color: var(--muted); font-size: 14px; }
+table.data { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--r); overflow: hidden; font-size: 15px; }
+table.data th, table.data td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+table.data th { background: var(--ink); color: #fff; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.badge.ok { background: #d9f3e8; color: var(--ok); }
+.badge.wait { background: #ffe9d1; color: #a24800; }
+.badge.busy { background: var(--busy); color: #4a5f74; }
+.bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; background: var(--ok); }
+.scroll { overflow-x: auto; }
+.admin-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+.admin-form .btn { grid-column: 1 / -1; }
+
+@media (max-width: 820px) {
+  .g2 { grid-template-columns: 1fr; }
+  .admin-form { grid-template-columns: 1fr; }
+  header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; }
 }
 
-/* ===== NAVBAR ===== */
-nav {
-  background: var(--court);
-  padding: 14px 24px;
-  display: flex;                    
-  justify-content: space-between;   
-  align-items: center;              
-}
-nav .logo { color: #fff; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
-
-
-nav a.menu {
-  color: #fff;
-  text-decoration: none;
-  margin-left: 18px;       
-  padding-bottom: 3px;     
-}
-nav a.menu:hover, nav a.aktif { border-bottom: 3px solid var(--ball); }
-
-
-/* ===== HERO (BANNER UTAMA) ===== */
-.hero {
-  background:
-    linear-gradient(rgba(20, 35, 58, 0.55), rgba(20, 35, 58, 0.55)), 
-    url("foto/Lapangan-Padel.png") center / cover no-repeat;          
-  color: #fff;
-  text-align: center;
-  padding: 100px 20px;                   
-  border-bottom: 6px solid var(--ball); 
-}
-.hero h1 { margin: 0 0 10px; font-size: 2.2rem; }          
-.hero p { margin: 0 auto 22px; max-width: 520px; opacity: .95; }
-.hero h1, .hero p { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
-
-
-/* ===== TOMBOL ===== */
-.tombol {
-  display: inline-block;     
-  background: var(--ball);
-  color: var(--ink);
-  font-weight: 700;
-  padding: 12px 26px;
-  border: 0;                  
-  border-radius: 6px;         
-  font-size: 1rem;
-  text-decoration: none;      
-  cursor: pointer;            
-}
-.tombol:hover { background: #c4d63a; }  
-
-/* ===== KONTEN UTAMA ===== */
-main { max-width: 900px; margin: 28px auto; padding: 0 16px; }
-/* Lebar maksimal 900px, di tengah halaman; padding agar tidak mepet di HP */
-h2 { margin: 0 0 14px; }
-
-/* ===== KARTU ===== */
-.kartu-wadah {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* 3 kolom sama lebar */
-  gap: 16px;                              /* jarak antar kartu */
-}
-.kartu, .kotak {
-  background: #fff;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(20,35,58,.12);  /* bayangan tipis agar tampak timbul */
-}
-.kartu h3 { margin: 0 0 6px; color: var(--court); }
-.harga { font-size: 1.2rem; font-weight: 700; }
-
-/* ===== LAYOUT DUA KOLOM (form + tabel) ===== */
-.dua-kolom {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;  /* kolom kanan 1,3x lebih lebar dari kiri */
-  gap: 20px;
-  align-items: start;                /* kedua kotak rata atas, tinggi tidak dipaksa sama */
-}
-
-/* ===== FORM ===== */
-label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: .9rem; }
-/* display:block: label di atas input, bukan di sampingnya */
-input, select {
-  width: 100%;                     /* memenuhi lebar kotak */
-  padding: 9px;
-  border: 1px solid #b9c6d6;
-  border-radius: 6px;
-  font-size: 1rem;
-}
-form .tombol { width: 100%; margin-top: 18px; background: var(--court); color: #fff; }
-/* Tombol di dalam form: selebar form, biru (menimpa warna kuning .tombol) */
-form .tombol:hover { background: #163f70; }
-.catatan { font-size: .85rem; color: #5a6b80; margin-top: 10px; }  /* teks keterangan kecil abu-abu */
-
-/* ===== TABEL JADWAL ===== */
-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-/* collapse: garis antar sel menyatu, tidak ada celah ganda */
-th, td { padding: 8px; border-bottom: 1px solid #dde4ec; text-align: left; }
-/* Hanya garis bawah per baris, rata kiri */
-th { background: var(--bg); }          /* header tabel berlatar muda */
-.penuh { color: #c0392b; font-weight: 600; }   /* merah: slot sudah penuh */
-.kosong { color: #1e8449; font-weight: 600; }  /* hijau: slot masih kosong */
-
-/* ===== FOOTER ===== */
-footer { text-align: center; padding: 22px; color: #5a6b80; font-size: .85rem; }
-
-/* ===== RESPONSIVE (HP) ===== */
-@media (max-width: 700px) {
-  .kartu-wadah, .dua-kolom { grid-template-columns: 1fr; }
-}
+/* admin: jadwal 3 status + diblokir, rekap */
+table.jadwal td { text-align: center; }
+table.jadwal td:first-child, table.jadwal th { text-align: center; }
+td.kosong { background: #d9f3e8; color: var(--ok); font-weight: 600; }
+td.penuh { background: var(--busy); color: #4a5f74; font-weight: 600; }
+td.wait { background: #ffe9d1; color: #a24800; font-weight: 600; }
+td.blok { background: var(--ink); color: #fff; font-weight: 600; }
+.legend { flex-wrap: wrap; }
+dl.rekap { display: grid; grid-template-columns: 1fr auto; gap: 8px 10px; margin: 12px 0; }
+dl.rekap dd { font-weight: 700; text-align: right; }
+.btn.ghost-dark { background: transparent; color: var(--ink); border: 2px solid var(--ink); width: 100%; margin-top: 10px; text-align: center; font-size: 14px; }
+.btn.ghost-dark:hover { background: var(--ink); color: #fff; }
+table.jadwal { table-layout: fixed; }
+table.data td:nth-child(4) { white-space: nowrap; }
