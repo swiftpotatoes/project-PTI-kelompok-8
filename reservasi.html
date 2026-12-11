@@ -56,21 +56,40 @@
 
   <fieldset><legend>3. Durasi &amp; data pemesan</legend>
     <div class="field"><label for="dur">Durasi</label>
-      <select id="dur"><option>1 jam</option><option>1,5 jam</option><option selected>2 jam</option></select></div>
+      <select id="dur"><option value="" selected disabled>Pilih durasi</option><option>1 jam</option><option>1,5 jam</option><option>2 jam</option></select></div>
     <div class="field"><label for="nama">Nama pemesan</label>
-      <input id="nama" type="text" value="Budi Fiktif"></div>
+      <input id="nama" type="text" value="Samuel have"></div>
     <div class="field"><label for="hp">Nomor HP</label>
       <input id="hp" type="tel" placeholder="08xxxxxxxxxx"></div>
   </fieldset>
 
-  <fieldset class="chips"><legend>4. Metode bayar</legend>
+  <!-- BARU: status membership + tukar poin (tujuan klik dari halaman membership) -->
+  <fieldset id="member"><legend>4. Membership &amp; poin</legend>
+    <div class="chips">
+      <input type="radio" name="status" id="st1" checked><label for="st1">Reguler</label>
+      <input type="radio" name="status" id="st2"><label for="st2">Member aktif</label>
+      <input type="radio" name="status" id="st3"><label for="st3">Daftar Member (+Rp 99.000)</label>
+    </div>
+    <p class="member-info info info-reg">Reguler: 1 poin tiap Rp 10.000.</p>
+    <p class="member-info info info-akt">Member aktif: diskon 10% sewa lapangan, poin 2x lipat, prioritas booking jam ramai.</p>
+    <p class="member-info info info-dft">Daftar member: bayar Rp 99.000 untuk bulan ini, langsung dapat diskon 10% sewa lapangan dan poin 2x lipat.</p>
+
+    <p class="poin-saldo">Poin Anda: 120 &ndash; tukar untuk booking ini (opsional)</p>
+    <label class="row"><span><input type="radio" name="tukar" checked> Tidak tukar poin</span><b>0 poin</b></label>
+    <label class="row"><span><input type="radio" name="tukar"> Sewa raket gratis</span><b>50 poin</b></label>
+    <label class="row"><span><input type="radio" name="tukar"> Diskon Rp 25.000</span><b>100 poin</b></label>
+    <label class="row off"><span><input type="radio" name="tukar" disabled> Gratis 1 jam off-peak</span><b>200 poin (poin kurang)</b></label>
+    <p class="member-info">Penukaran poin dipotong saat pembayaran.</p>
+  </fieldset>
+
+  <fieldset class="chips"><legend>5. Metode bayar</legend>
     <input type="radio" name="bayar" id="b1" checked><label for="b1">QRIS</label>
     <input type="radio" name="bayar" id="b2"><label for="b2">GoPay</label>
     <input type="radio" name="bayar" id="b3"><label for="b3">OVO</label>
     <input type="radio" name="bayar" id="b4"><label for="b4">DANA</label>
   </fieldset>
 
-  <fieldset><legend>5. Tambahan (opsional)</legend>
+  <fieldset><legend>6. Tambahan (opsional)</legend>
     <label class="row"><span><input type="checkbox" checked> Sewa raket padel</span><b>Rp 25.000</b></label>
     <label class="row"><span><input type="checkbox"> Beli bola padel</span><b>Rp 30.000</b></label>
     <label class="row"><span><input type="checkbox"> Handuk</span><b>Rp 5.000</b></label>
@@ -80,7 +99,7 @@
   </fieldset>
 </form>
 
-<!-- RINGKASAN (kanan) -->
+<!-- RINGKASAN (kanan): berubah sesuai pilihan membership, murni CSS -->
 <aside class="card sum">
   <h3>Ringkasan pesanan</h3>
   <dl>
@@ -88,12 +107,24 @@
     <dt>Tanggal</dt><dd>12 Des 2026</dd>
     <dt>Jam</dt><dd>20.00 - 22.00</dd>
     <dt>Sewa (2 jam)</dt><dd>Rp 300.000</dd>
+    <dt class="m-row">Diskon member 10%</dt><dd class="m-row hemat">-Rp 30.000</dd>
+    <dt class="d-row">Biaya member bulanan</dt><dd class="d-row">Rp 99.000</dd>
     <dt>Sewa raket</dt><dd>Rp 25.000</dd>
   </dl>
-  <div class="total"><span>Total</span><span>Rp 325.000</span></div>
+  <div class="total"><span>Total</span>
+    <span class="v-reg">Rp 325.000</span>
+    <span class="v-akt">Rp 295.000</span>
+    <span class="v-dft">Rp 394.000</span></div>
+
   <div class="split"><b>Split bill (4 pemain)</b>
-    <ul><li><span>Budi (pemesan)</span><span>Rp 81.250</span></li><li><span>Pemain 2</span><span>Rp 81.250</span></li><li><span>Pemain 3</span><span>Rp 81.250</span></li><li><span>Pemain 4</span><span>Rp 81.250</span></li></ul></div>
-  <p class="poin">+32 poin untuk booking ini</p>
+    <ul class="v-reg"><li><span>Budi (pemesan)</span><span>Rp 81.250</span></li><li><span>Pemain 2</span><span>Rp 81.250</span></li><li><span>Pemain 3</span><span>Rp 81.250</span></li><li><span>Pemain 4</span><span>Rp 81.250</span></li></ul>
+    <ul class="v-akt"><li><span>Budi (pemesan)</span><span>Rp 73.750</span></li><li><span>Pemain 2</span><span>Rp 73.750</span></li><li><span>Pemain 3</span><span>Rp 73.750</span></li><li><span>Pemain 4</span><span>Rp 73.750</span></li></ul>
+    <ul class="v-dft"><li><span>Budi (pemesan)</span><span>Rp 98.500</span></li><li><span>Pemain 2</span><span>Rp 98.500</span></li><li><span>Pemain 3</span><span>Rp 98.500</span></li><li><span>Pemain 4</span><span>Rp 98.500</span></li></ul></div>
+
+  <p class="poin v-reg">+32 poin untuk booking ini</p>
+  <p class="poin v-akt">+58 poin untuk booking ini (2x member)</p>
+  <p class="poin v-dft">+78 poin untuk booking ini (2x member)</p>
+
   <a class="btn" href="#tiket">Bayar (QRIS)</a>
   <p class="note">Slot ditahan 15 menit sampai pembayaran selesai. Reschedule gratis maksimal H-24 jam sebelum main.</p>
   <div class="ticket" id="tiket">E-tiket (contoh)<b>CP-20261212-2012</b></div>
@@ -102,6 +133,6 @@
 
 </div></section>
 
-<footer>&copy; 2026 <b>Calma Padel</b> - Prototipe statis dengan data fiktif; belum terhubung ke server atau pembayaran asli.</footer>
+<footer>&copy; 2026 <b>Calma Padel</b> - Prototipe statis dengan data fiktif; By Yefta - Michael - Samuel</footer>
 </body>
 </html>

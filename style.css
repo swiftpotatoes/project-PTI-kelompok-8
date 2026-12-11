@@ -31,6 +31,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
@@ -301,6 +304,7 @@ footer {
   padding: 28px 0;
   font-size: 14px;
   text-align: center;
+  margin-top: auto;
 }
 
 footer b {
@@ -594,10 +598,6 @@ label.row {
   margin-top: 8px;
 }
 
-.plan.pop {
-  border: 2px solid var(--oren);
-}
-
 .plan ul {
   list-style: none;
   margin-top: 10px;
@@ -607,15 +607,6 @@ label.row {
   padding: 4px 0;
   border-bottom: 1px solid var(--line);
   font-size: 15px;
-}
-
-.wa {
-  background: #e9f9ef;
-  border-color: #b8e6c9;
-}
-
-.wa p {
-  margin-top: 6px;
 }
 
 /* ===== 14. ADMIN ===== */
@@ -771,4 +762,109 @@ dl.rekap dd {
 
 table.data td:nth-child(4) {
   white-space: nowrap;
+}
+/* ===== 15. MEMBERSHIP -> RESERVASI ===== */
+a.card.plan {
+  display: block;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+a.card.plan:hover {
+  transform: translateY(-3px);
+  border-color: var(--biru);
+}
+
+a.card.plan:hover .btn {
+  background: var(--oren-tua);
+}
+
+a.card.plan:focus-visible {
+  outline: 3px solid var(--oren);
+  outline-offset: 3px;
+}
+
+
+.plan .btn {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+}
+
+/* ===== 16. RESERVASI: STATUS MEMBER & TUKAR POIN ===== */
+.member-info {
+  margin-top: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--biru);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.poin-saldo {
+  margin: 18px 0 8px;
+  font-weight: 700;
+}
+
+label.row.off {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+dl dd.hemat {
+  color: var(--ok);
+}
+
+/* ===== 17. RINGKASAN BERUBAH TANPA JS (pakai :has) ===== */
+fieldset#member:target legend {
+  color: var(--oren-tua);
+}
+
+fieldset#member:target {
+  outline: 3px solid var(--oren);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+/* bawaan: tampilan Reguler */
+.v-akt,
+.v-dft,
+.m-row {
+  display: none;
+}
+
+.d-row {
+  display: none;
+}
+
+/* Member aktif */
+body:has(#st2:checked) .v-reg,
+body:has(#st3:checked) .v-reg {
+  display: none;
+}
+
+body:has(#st2:checked) .v-akt {
+  display: revert;
+}
+
+body:has(#st3:checked) .v-dft {
+  display: revert;
+}
+
+body:has(#st2:checked) .m-row,
+body:has(#st3:checked) .m-row,
+body:has(#st3:checked) .d-row {
+  display: revert;
+}
+
+/* teks info status */
+.info {
+  display: none;
+}
+
+body:has(#st1:checked) .info-reg,
+body:has(#st2:checked) .info-akt,
+body:has(#st3:checked) .info-dft {
+  display: block;
 }
